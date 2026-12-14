@@ -1,0 +1,50 @@
+.sheet {
+  width: min(400px, calc(100vw - 48px));
+  border-radius: 12px;
+  background: var(--elevated);
+  overflow: hidden;
+  animation: sheet-in 160ms var(--ease-out);
+}
+
+.sheet ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sheet li + li {
+  border-top: 1px solid var(--separator);
+}
+
+.sheet button {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 4px 8px;
+  border: 0;
+  background: none;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.sheet button:active {
+  background: var(--hover);
+}
+
+.danger {
+  color: #ed4956;
+  font-weight: 700;
+}
+
+@keyframes sheet-in {
+  from {
+    opacity: 0;
+    transform: scale(1.1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sheet {
+    animation: none;
+  }
+}

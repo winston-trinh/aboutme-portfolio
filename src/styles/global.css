@@ -1,0 +1,195 @@
+/* About Me follows the OS appearance; there is no manual toggle. */
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --elevated: #ffffff;
+  --bg-2: #fafafa;
+  --text: #000000;
+  --text-2: #737373;
+  --separator: #dbdbdb;
+  --link: #00376b;
+  --button-primary: #0095f6;
+  --button-primary-hover: #1877f2;
+  --button-secondary: #efefef;
+  --button-secondary-hover: #dbdbdb;
+  --hover: rgba(0, 0, 0, 0.05);
+  --like: #ff3040;
+  --face-bg: #efefef;
+  --scrim: rgba(0, 0, 0, 0.65);
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.12);
+
+  --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-wordmark: 'Grand Hotel', cursive;
+  --content: 935px;
+  --top-h: 60px;
+  --bottom-h: 56px;
+  --tile-ratio: 3 / 4;
+  --ease-out: cubic-bezier(0.25, 1, 0.5, 1);
+  --spring: cubic-bezier(0.22, 1.2, 0.36, 1);
+  /* Names the skill cloud (shared with the classic site) expects. */
+  --surface: var(--elevated);
+  --hairline: var(--separator);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #000000;
+    --elevated: #262626;
+    --bg-2: #121212;
+    --text: #f5f5f5;
+    --text-2: #a8a8a8;
+    --separator: #262626;
+    --link: #e0f1ff;
+    --button-secondary: #363636;
+    --button-secondary-hover: #262626;
+    --hover: rgba(255, 255, 255, 0.1);
+    --face-bg: #262626;
+    --scrim: rgba(0, 0, 0, 0.75);
+    --shadow: 0 4px 24px rgba(0, 0, 0, 0.6);
+  }
+}
+
+@media (max-width: 767px) {
+  :root {
+    --top-h: 44px;
+    --bottom-h: 50px;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Search holds the page still behind its results. */
+:root[data-searching] {
+  overflow: hidden;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 18px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: var(--link);
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--button-primary);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+h1,
+h2,
+h3,
+h4,
+p {
+  margin: 0;
+}
+
+/* Room for the fixed bottom bar on every page. */
+.page {
+  min-height: calc(100vh - var(--top-h));
+  padding-bottom: calc(var(--bottom-h) + env(safe-area-inset-bottom));
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 18px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 150ms var(--ease-out);
+}
+
+.btn-primary {
+  background: var(--button-primary);
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background: var(--button-primary-hover);
+}
+
+.btn-secondary {
+  background: var(--button-secondary);
+  color: var(--text);
+}
+
+.btn-secondary:hover {
+  background: var(--button-secondary-hover);
+}
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  padding: 8px;
+  border: 0;
+  background: none;
+  color: var(--text);
+  cursor: pointer;
+  transition: opacity 150ms;
+}
+
+.icon-btn:hover {
+  opacity: 0.6;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+dialog {
+  padding: 0;
+  border: 0;
+  max-width: none;
+  max-height: none;
+  color: var(--text);
+}
+
+dialog:focus {
+  outline: none;
+}
+
+dialog::backdrop {
+  background: var(--scrim);
+}

@@ -1,0 +1,14 @@
+.profile {
+  max-width: calc(var(--content) + 40px);
+  margin: 0 auto;
+  padding-left: 20px;
+  padding-right: 20px;
+}
+
+
+@media (max-width: 767px) {
+  .profile {
+    padding-left: 0;
+    padding-right: 0;
+  }
+}
